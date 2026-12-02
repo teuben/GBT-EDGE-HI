@@ -2,7 +2,8 @@
 
 - Project ID:   AGBT26A_644
 
-- started oct 18, 2026
+- started oct 18, 2026 
+- ended nov 13, 2026
 
 - GPS at 1.381 GHz (8300 km/s) is intermittent
       - currently those scans are removed (about 10%)
