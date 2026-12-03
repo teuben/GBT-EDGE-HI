@@ -1,314 +1,313 @@
-ARP180        .single
-ARP220        .POOR negative
-ARP321NED01   .
-BKD2008WR346  .
-CGCG251-041   .
-CGCG536-030   .small group of 3 galx
-ESO552-G040   .
-IC0480   .single
-IC0540   .single
-IC0674   .single
-IC0994   .ripples (RFI too)
-IC1079   .two galx; ripples, no real signal
-IC1151   .3 peak, single gal
-IC1199   .POOR baseline bad, bad waterfall - OK after all
-IC1652   .
-IC1683   .
-IC2247   .single
-IC2341   .companion nearby
-IC2487   .single
-IC3065   -
-IC3586   .
-IC3652   .baseline
-IC3834   .ripple ON/OFF
-IC4215   .
-IC4350   .ripple, RFI, no ON/OFF
-IC4534   .
-IC4566   .
-KUG1349+143     .
-MCG+08-19-17    .two galx
-MCG-01-01-012   .good     two galx   
-MCG-01-33-007   .single
-MCG-01-52-012   .nothing   single
-MCG-02-08-014   .single
-NGC0155   .
-NGC0193   .ripple ON/OFF  Period ~500 km/s, Amps ~10 mJy
-NGC0364   .ripple
-NGC0426   .weak
-NGC0429   .
-NGC0447   .large single
-NGC0448   .weak
-NGC0472   .
-NGC0495   .small group
-NGC0499   .small group
-NGC0504   .
-NGC0507   .
-NGC0508   .
-NGC0515   .
-NGC0517   .
-NGC0528   .POOR nothing
-NGC0529   .
-NGC0548   .
-NGC0584   .
-NGC0675   .two (or 3) galx
-NGC0681   .large single (sombrero like)
-NGC0731   .
-NGC0741   .
-NGC0781   .
-NGC0787   .single
-NGC0810   .small group?
-NGC0842   .single
-NGC0962   .
-NGC0991   .large single   REDO vlsr
-NGC1015   .large single
-NGC1026   .nothing
-NGC1041   .
-NGC1060   .small group
-NGC1132   .single
-NGC1142   .
-NGC1260   .
-NGC1270   .small group; ON/OFF ripples
-NGC1271   .single; ON/OFF 8 mJy ripples
-NGC1277   .small group; ON/OFF 60 mJy ripples
-NGC1281   .small group; ON/OFF ripples
-NGC1332   .
-NGC1361   .
-NGC1400Group   .
-NGC1453   .negative
-NGC1587   .two galx; weak
-NGC1656   .
-NGC1665   .
-NGC1666   .
-NGC2253   .single
-NGC2272   .
-NGC2347   .single
-NGC2410   .large single 
-NGC2449   .two gal
-NGC2476   .
-NGC2480   .two gal
-NGC2481   .
-NGC2486   .single!
-NGC2487   .large single
-NGC2507   .
-NGC2522   .
-NGC2553   .
-NGC2554   .large single
-NGC2592   .single, maybe neighbor
-NGC2595   .large single
-NGC2604   .two galx
-NGC2615   .single
-NGC2623   .POOR; W shape; negative
-NGC2639   .
-NGC2691   .
-NGC2730   .
-NGC2767   .
-NGC2805   .large complex galx
-NGC2880   .POOR; nothing
-NGC2906   .single
-NGC2916   .large single
-NGC2918   .-RFI- ?
-NGC3057   .
-NGC3106   .
-NGC3158   .nothing?
-NGC3160   .
-NGC3300   .nothing (and negative)
-NGC3303   .
-NGC3381   .odd shape narrow on broad
-NGC3406NED01   .
-NGC3610   .
-NGC3615   .
-NGC3687   .
-NGC3811   .
-NGC3815   .two gal
-NGC3990   .two gal; redo baseline
-NGC3994   .small group of 3
-NGC4003   .POOR; nothing?
-NGC4047   .single
-NGC4149   .
-NGC4185   .single
-NGC4210   .single
-NGC4211N  .interaction
-NGC4261   .ON/OFF 40 mJy ripple
-NGC4470   .single, broad low vel wing
-NGC4473   .REDO
-NGC4593   .
-NGC4644   .two galx
-NGC4676A   .POOR
-NGC4676B   .
-NGC4711   .
-NGC4816   .
-NGC4825   .
-NGC4841A   .
-NGC4874   .
-NGC4961   .nothing?
-NGC5000   .
-NGC5016   .single
-NGC5029   .
-NGC5044   .
-NGC5056   .single
-NGC5077   .
-NGC5198   .single
-NGC5328   .REDO
-NGC5406   .single
-NGC5475   .
-NGC5480   .
-NGC5481   .
-NGC5485   .large single?  center disturbed, small companion
-NGC5507   .REDO
-NGC5513   .
-NGC5520   .
-NGC5546   .
-NGC5549   .
-NGC5557   .
-NGC5580   .
-NGC5598   .
-NGC5611   .
-NGC5623   .
-NGC5626   .REDO
-NGC5631   .
-NGC5633   .
-NGC5642   .
-NGC5657   .
-NGC5675   .
-NGC5684   .
-NGC5687   .
-NGC5739   .
-NGC5794   .
-NGC5797   .
-NGC5846   .REDO
-NGC5872   .
-NGC5876   .REDO  dw
-NGC5888   .
-NGC5928   .
-NGC5930   .
-NGC5934   .
-NGC5935   .small group
-NGC5947   .
-NGC5971   .
-NGC6020   .
-NGC6021   .REDO  dw   nothing?
-NGC6060   .single
-NGC6063   .
-NGC6081   .POOR; ripple baseline? - waterfall very stripy
-NGC6125   .POOR; nothing
-NGC6146   .POOR
-NGC6150B   .
-NGC6154   .REDO  dw
-NGC6155   .
-NGC6166NED01   .
-NGC6168   .
-NGC6173   .
-NGC6301   .
-NGC6310   .single
-NGC6314   .REDO  dw
-NGC6338   .
-NGC6361   .
-NGC6394   .weak
-NGC6411   .
-NGC6427   .ripples
-NGC6478   .
-NGC6497   .POOR; nothing
-NGC6515   .
-NGC6762   .POOR; nothing
-NGC6945   .
-NGC6978   .
-NGC7025   .
-NGC7047   .
-NGC7194   .small group
-NGC7236   .
-NGC7436B   .
-NGC7550   .2/3 galx; negative?; very narrow?
-NGC7559B   .negative
-NGC7611   .
-NGC7619   .
-NGC7623   .
-NGC7671   .
-NGC7711   .
-PGC11179   .
-PGC12562   .
-PGC3086846   .
-PGC32873   .
-SDSSJ015424   .
-UGC00029   .
-UGC00335NED02   .
-UGC01062   .
-UGC01271   .
-UGC01368   .
-UGC01918   .
-UGC02018   .
-UGC02222   .
-UGC02229   .
-UGC03253   .
-UGC03539   .
-UGC03899   .POOR; negative
-UGC03960   .
-UGC03969   .
-UGC03973   .
-UGC03995   .
-UGC04029   .
-UGC04054   .
-UGC04132   .
-UGC04136   .
-UGC04190   .
-UGC04245   .
-UGC04280   .
-UGC04455   .
-UGC04461   .
-UGC04468   .
-UGC04546   .
-UGC04730   .
-UGC05108   .clear in RFI
-UGC05111   .baseline
-UGC05113   .
-UGC05244   .
-UGC05359   .
-UGC05498   .
-UGC05598   .
-UGC05990   .
-UGC06256   .
-UGC06312   .
-UGC06616   .
-UGC07012   .
-UGC07145   .
-UGC08107   .RFI, needs masking
-UGC08234   .
-UGC08250   .
-UGC08267   .POOR; nothing
-UGC08322   .
-UGC08733   .
-UGC08778   .
-UGC08781   .
-UGC08984   .
-UGC09476   .
-UGC09518   .single, triangle shape; RFI?
-UGC09539   .
-UGC09542   .
-UGC09629   .nothing or narrow?
-UGC09711   .RFI
-UGC09892   .
-UGC09919   .
-UGC09937   .
-UGC10097   .
-UGC10117   .
-UGC10123   .needs spike removal for baseline
-UGC10205   .single sombrero like
-UGC10331   .two galx
-UGC10380   .RFI
-UGC10384   .single
-UGC10693   .
-UGC10695   .
-UGC10710   .two galx
-UGC10799   .
-UGC10811   .single
-UGC10905   .
-UGC10972   .single
-UGC11228   .
-UGC11680NED02   .
-UGC11694   .single
-UGC11717   .nothing?
-UGC11792   .small group
-UGC12127   .
-UGC12274   .weak or nothing
-UGC12494NOTES01   .
-UGC12518          .single, edge on;  [3876] wrong vlsr
-VV488NED02        .interaction
+ARP180        single
+ARP220        POOR negative
+ARP321NED01   
+BKD2008WR346  
+CGCG251-041   
+CGCG536-030   small group of 3 galx
+ESO552-G040   
+IC0480   single
+IC0540   single
+IC0674   single
+IC0994   ripples (RFI too)
+IC1079   two galx; ripples, no real signal
+IC1151   3 peak, single gal
+IC1199   POOR baseline bad, bad waterfall - OK after all
+IC1652   
+IC1683   
+IC2247   single
+IC2341   companion nearby
+IC2487   single
+IC3065   
+IC3586   
+IC3652   baseline
+IC3834   ripple ON/OFF
+IC4215   
+IC4350   ripple, RFI, no ON/OFF
+IC4534   
+IC4566   
+KUG1349+143     
+MCG+08-19-17    two galx
+MCG-01-01-012   good     two galx   
+MCG-01-33-007   single
+MCG-01-52-012   nothing   single
+MCG-02-08-014   single
+NGC0155   
+NGC0193   ripple ON/OFF  Period ~500 km/s, Amps ~10 mJy
+NGC0364   ripple
+NGC0426   weak
+NGC0429   
+NGC0447   large single
+NGC0448   weak
+NGC0472   
+NGC0495   small group
+NGC0499   small group
+NGC0504   
+NGC0507   
+NGC0508   
+NGC0515   
+NGC0517   
+NGC0528   POOR nothing
+NGC0529   
+NGC0548   
+NGC0584   
+NGC0675   two (or 3) galx
+NGC0681   large single (sombrero like)
+NGC0731   
+NGC0741   
+NGC0781   
+NGC0787   single
+NGC0810   small group?
+NGC0842   single
+NGC0962   
+NGC0991   large single   REDO vlsr
+NGC1015   large single
+NGC1026   nothing
+NGC1041   
+NGC1060   small group
+NGC1132   single
+NGC1142   
+NGC1260   
+NGC1270   small group; ON/OFF ripples
+NGC1271   single; ON/OFF 8 mJy ripples
+NGC1277   small group; ON/OFF 60 mJy ripples
+NGC1281   small group; ON/OFF ripples
+NGC1332   
+NGC1361   
+NGC1400Group   
+NGC1453   negative
+NGC1587   two galx; weak
+NGC1656   
+NGC1665   
+NGC1666   
+NGC2253   single
+NGC2272   
+NGC2347   single
+NGC2410   large single 
+NGC2449   two gal
+NGC2476   
+NGC2480   two gal
+NGC2481   
+NGC2486   single!
+NGC2487   large single
+NGC2507   
+NGC2522   
+NGC2553   
+NGC2554   large single
+NGC2592   single, maybe neighbor
+NGC2595   large single
+NGC2604   two galx
+NGC2615   single
+NGC2623   POOR; W shape; negative
+NGC2639   
+NGC2691   
+NGC2730   
+NGC2767   
+NGC2805   large complex galx
+NGC2880   POOR; nothing
+NGC2906   single
+NGC2916   large single
+NGC2918   RFI ?
+NGC3057   
+NGC3106   
+NGC3158   nothing?
+NGC3160   
+NGC3300   nothing (and negative)
+NGC3303   
+NGC3381   odd shape narrow on broad
+NGC3406NED01   
+NGC3610   
+NGC3615   
+NGC3687   
+NGC3811   
+NGC3815   two gal
+NGC3990   two gal; redo baseline
+NGC3994   small group of 3
+NGC4003   POOR; nothing?
+NGC4047   single
+NGC4149   
+NGC4185   single
+NGC4210   single
+NGC4211N  interaction
+NGC4261   ON/OFF 40 mJy ripple
+NGC4470   single, broad low vel wing
+NGC4473   large ripple
+NGC4593   
+NGC4644   two galx
+NGC4676A   POOR
+NGC4676B   
+NGC4711   
+NGC4816   
+NGC4825   
+NGC4841A  
+NGC4874   
+NGC4961   nothing?
+NGC5000   
+NGC5016   single
+NGC5029   
+NGC5044   
+NGC5056   single
+NGC5077   
+NGC5198   single
+NGC5328   ON/OFF 25 mJy ripple
+NGC5406   single
+NGC5475   
+NGC5480   
+NGC5481   
+NGC5485   large single?  center disturbed, small companion
+NGC5507   possible high velocity neighbor; bad ripples still
+NGC5513   
+NGC5520   
+NGC5546   
+NGC5549   
+NGC5557   
+NGC5580   
+NGC5598   
+NGC5611   
+NGC5623   
+NGC5626   REDO
+NGC5631   
+NGC5633   
+NGC5642   
+NGC5657   
+NGC5675   
+NGC5684   
+NGC5687   
+NGC5739   
+NGC5794   
+NGC5797   
+NGC5846   REDO
+NGC5872   
+NGC5876   REDO  dw
+NGC5888   
+NGC5928   
+NGC5930   
+NGC5934   
+NGC5935   small group
+NGC5947   
+NGC5971   
+NGC6020   
+NGC6021   REDO  dw   nothing?
+NGC6060   single
+NGC6063   
+NGC6081   POOR; ripple baseline? - waterfall very stripy
+NGC6125   POOR; nothing
+NGC6146   POOR
+NGC6150B  
+NGC6154   
+NGC6155   
+NGC6166NED01   
+NGC6168   
+NGC6173   
+NGC6301   
+NGC6310   single
+NGC6314   two galx
+NGC6338   
+NGC6361   
+NGC6394   weak
+NGC6411   
+NGC6427   ripples
+NGC6478   
+NGC6497   POOR; nothing
+NGC6515   
+NGC6762   POOR; nothing
+NGC6945   
+NGC6978   
+NGC7025   
+NGC7047   
+NGC7194   small group
+NGC7236   
+NGC7436B  
+NGC7550   2/3 galx; negative?; very narrow?
+NGC7559B  negative
+NGC7611   
+NGC7619   
+NGC7623   
+NGC7671   
+NGC7711   
+PGC11179  
+PGC12562  
+PGC3086846 
+PGC32873   
+SDSSJ015424 
+UGC00029   
+UGC00335NED02   
+UGC01062
+UGC01271   
+UGC01368   
+UGC01918   
+UGC02018   
+UGC02222   
+UGC02229   
+UGC03253   
+UGC03539   
+UGC03899   POOR; negative
+UGC03960   
+UGC03969   
+UGC03973   
+UGC03995   
+UGC04029   
+UGC04054   
+UGC04132   
+UGC04136   
+UGC04190   UGC04245   .
+UGC04280   
+UGC04455   
+UGC04461   
+UGC04468   
+UGC04546   
+UGC04730   
+UGC05108   clear in RFI
+UGC05111   baseline
+UGC05113   
+UGC05244   
+UGC05359   
+UGC05498   
+UGC05598   
+UGC05990   
+UGC06256   
+UGC06312   
+UGC06616   
+UGC07012   
+UGC07145   
+UGC08107   RFI, needs masking
+UGC08234   
+UGC08250   
+UGC08267   POOR; nothing
+UGC08322   
+UGC08733   
+UGC08778   
+UGC08781   
+UGC08984   
+UGC09476   
+UGC09518   single, triangle shape; RFI?
+UGC09539   
+UGC09542   
+UGC09629   nothing or narrow?
+UGC09711   RFI
+UGC09892   
+UGC09919   
+UGC09937   
+UGC10097   
+UGC10117   
+UGC10123   needs spike removal for baseline
+UGC10205   single sombrero like - seems too broad
+UGC10331   two galx
+UGC10380   RFI
+UGC10384   single
+UGC10693   
+UGC10695   
+UGC10710   two galx
+UGC10799   
+UGC10811   single
+UGC10905   
+UGC10972   single
+UGC11228   
+UGC11680NED02   
+UGC11694   single
+UGC11717   nothing?
+UGC11792   small group
+UGC12127   
+UGC12274   weak or nothing
+UGC12494NOTES01   
+UGC12518          single, edge on;  [3876] wrong vlsr
+VV488NED02        interaction
