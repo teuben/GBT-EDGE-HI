@@ -2,6 +2,25 @@
 <script src="sorttable.js"></script>
 <H1> Summary of GBT-EDGE-HI pipeline runs </H1>
 
+<UL>
+  <li> <B> NOTE: </B> these are preliminary data and should not be referenced anywhere
+  <li> data from 2015 (~108 gal), 2025 (43) and 2026 (178) assembled here
+  <li> galaxies appearing in multiple GBT project are not combined here yet
+  <li> total number of galaxies ~327 (some merging still needed)
+  <li> a fair number of spectra are  from double or group of galaxies
+  <li> if galaxy not in the SDSS sky, they will be DSS images  (check link, e.g. ARP321)
+  <li> 2015 data used different backend, suffering from spikes (more coding effort needed)
+  <li> some 2026 data have ON/OFF offset, resulting in bad ripples. unclear if coding will recover. e.g. NGC0193
+  <li> some galaxies have VLSR very different from our catalogs
+  <li> some RFI data might be recoverable with some coding effort
+  <li> a CSV summary of all the parameters listed below is <A HREF=edge_hi.csv>here</A>
+  <li> this page should be <A HREF=https://pages.astro.umd.edu/~teuben/GBT-EDGE-HI/summary.html>
+                                   https://pages.astro.umd.edu/~teuben/GBT-EDGE-HI/summary.html</A>
+  <li> ...
+</UL>
+
+Toggle a column header name to sort by that column.<br>
+
 <table border=1 class="sortable">
   <tr class="item">
     <th>
@@ -14,7 +33,7 @@
       Survey
     </th>
     <th>
-      VLSR
+      Vcen (km/s)
     </th>
     <th>
       Flux (Jy.km/s)
