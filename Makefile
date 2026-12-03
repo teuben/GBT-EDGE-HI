@@ -94,3 +94,10 @@ bench2:
 summary:
 	./mk_index2 > body.html 
 	cat header.html body.html footer.html > summary.html
+	./latest_by_key.sh edge_hi.log | awk '{print $$1}' |        grep    Name  > edge_hi.csv
+	./latest_by_key.sh edge_hi.log | awk '{print $$1}' | sort | grep -v Name >> edge_hi.csv 
+
+LMA = lma:/home/teuben/public_html/GBT-EDGE-HI
+## rsync2:	pjt's sync from laptop
+rsync2:
+	rsync -av *_*dss.png *_smooth.png *.txt summary.html edge_hi.csv $(LMA)
