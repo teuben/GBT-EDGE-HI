@@ -10,7 +10,7 @@ IC0540   single
 IC0674   single
 IC0994   ripples (RFI too)
 IC1079   two galx; ripples, no real signal
-IC1151   3 peak, single gal
+IC1151   3 peaks, single gal; odd
 IC1199   POOR baseline bad, bad waterfall - OK after all
 IC1652   
 IC1683   
@@ -75,7 +75,7 @@ NGC1332
 NGC1361   
 NGC1400Group   
 NGC1453   negative
-NGC1587   two galx; weak
+NGC1587   weak ; two galx
 NGC1656   
 NGC1665   
 NGC1666   
@@ -83,9 +83,9 @@ NGC2253   single
 NGC2272   
 NGC2347   single
 NGC2410   large single 
-NGC2449   two gal
+NGC2449   two galx
 NGC2476   
-NGC2480   two gal
+NGC2480   two galx
 NGC2481   
 NGC2486   single!
 NGC2487   large single
@@ -119,8 +119,8 @@ NGC3610
 NGC3615   
 NGC3687   
 NGC3811   
-NGC3815   two gal
-NGC3990   two gal; redo baseline
+NGC3815   two galx
+NGC3990   two galx; redo baseline
 NGC3994   small group of 3
 NGC4003   POOR; nothing?
 NGC4047   single
