@@ -161,7 +161,7 @@ IC4215 		8	68 			    4000    200 400   # maybe weak signal near 4040 about 0.35 
   
 NGC0193         9       12,14,16,18,20              4413    200 600    # ON/OFF bad baseline
 NGC0364         9       22,24,26,28,30              5066    200 600    # bad baseline, but not the on/off issue
-NGC0426         9       32,34,36,38,40              5450    200 600    # [5183] vlsr wrong?    0.9 Jy.km/s
+NGC0426         9       32,34,36,38,40              5450    250 600    # [5183] vlsr wrong?    0.9 Jy.km/s
 NGC0429         9       40,42,44,48,50              5597    200 600    # nothing
 IC1652          9       52,54,56,58,60              4956    200 600    # bad baseline, not not on/off issue
 NGC0448         9       62,64,66,68,70              1908    200 600    # nothing?
@@ -225,7 +225,9 @@ NGC6125        11  	166,168,170,172,174 	    4707    200 600    # -repeat-   wei
 NGC5328        12 	8,10,12,14,16       	    4696    200 600    # modest on/off but terrible ripples
 IC4350         12 	18,20,22,24,26     	    6118    200 600    #  terrible ripples
 NGC5513        12 	28,30               	    4938    200 600    # nothing, but modest ripples
-NGC5507        12 	-32,34,36,-38,40   	    1710    150 600    # [1860] wrong vlsr? 4.0 J.km/s ; pretty lousy BL
+
+NGC5507        12 	-32,34,36,-38,40   	    1800    200 600    # [1860] wrong vlsr? 4.0 J.km/s ; pretty lousy BL
+
 NGC5546        12 	-42,44,46,48,50      	    7441    200 600    # nothing  42=RFI  strong ripples, no obvious on/off
 IC0994         12 	52,-54,-56,-58,60      	    7255    200 600    # nothing   56=RFI
 NGC5557        12 	62,64,66,68         	    3268    200 600    # -repeat-

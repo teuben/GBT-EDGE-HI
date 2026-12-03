@@ -7,7 +7,7 @@
 
 UGC10972      1    8,10,12,14,16      4652  250 1000    #  8.1 Jy.km/s ; weak ON/OFF pattern, ripples
 
-NGC6154       1    18,20,22           5966  125  700    #   5.0 Jy.km/s
+NGC6154       1    18,20,22           5990  125  500    #   5.0 Jy.km/s
 NGC6154       5    18,20                                # 2nd shot, signal was strong enough
 
 #NGC5480       1   25,27,29,31,33      1906  250 1000    # companion at 2244?    14.0 K.km/s  Qb=1.67
@@ -48,7 +48,7 @@ UGC12274      2  82,86                7656 400 1600    # 78,80,84 bad  - no sign
 
 NGC7194       2  88,90,92,94,96       8090 650 1500    # many components/group?  [8146]    8.3 Jy.km/s - some on/off but no ripples
 
-NGC0681       2  98,100,102,104,106   1760 250 1200    #    17.9 Jy.km/s
+NGC0681       2  98,100,102,104,106   1760 250 900    #    17.9 Jy.km/s
 
 NGC0991       2  108,110,112,114,116  1542  80 300     #    18.0 Jy.km/s
 
