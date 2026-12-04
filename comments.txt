@@ -1,9 +1,9 @@
 ARP180        single
 ARP220        POOR negative
-ARP321NED01   
+ARP321NED01   group
 BKD2008WR346  
 CGCG251-041   
-CGCG536-030   small group of 3 galx
+CGCG536-030   group of 3 galx
 ESO552-G040   
 IC0480   single
 IC0540   single
