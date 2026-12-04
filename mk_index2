@@ -6,6 +6,13 @@ while IFS= read -r line; do
   ((n++))
   gal=`echo $line | awk '{print $1}'`
 
+  dss=${gal}_sdss.png
+  if [ -f ${dss} ]; then
+      dss=${gal}_sdss.png
+  elif [ -f ${gal}_dss.png ]; then
+      dss=${gal}_dss.png
+  fi
+
 
   #  0      1     2     3      4          5      6      7     8       9       10     11  12
   # Name,Refcode,Vsys,Deltav,Robust_rms,RefInt,RefUnc,SigInt,SigUnc,SigVmin,SigVmax,W95,BadFlag
@@ -17,14 +24,13 @@ while IFS= read -r line; do
 
   comment=`grep $gal $file | cut -d' ' -f2-`
 
-  
 
   echo '  <tr class="item">'
   echo '     <td>'
   echo "       $n"
   echo '     </td>'
   echo '     <td>'
-  echo "      $gal"
+  echo "      <A HREF=${gal}.txt>$gal</A>"
   echo '     </td>'
   echo '     <td>'
   echo "      ${p[1]}"   # survey
@@ -48,7 +54,12 @@ while IFS= read -r line; do
   echo "        <A HREF=${gal}_smooth.png> <IMG SRC=${gal}_smooth.png height=100></A>"
   echo '     </td>'
   echo '     <td>'
-  echo "        <A HREF=${gal}_sdss.png> <IMG SRC=${gal}_sdss.png height=100></A>"
+  echo "        <A HREF=${dss}> <IMG SRC=${dss} height=100></A>"
+  echo '     </td>'
+  echo '     <td>'
+  for w in ${gal}_water_*.png; do
+     echo "     <A HREF=${w}> <IMG SRC=${w} height=100></A>"
+  done
   echo '     </td>'
   echo '     <td>'
   echo "         $comment"
