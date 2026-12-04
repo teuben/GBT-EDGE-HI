@@ -100,4 +100,4 @@ summary:
 LMA = lma:/home/teuben/public_html/GBT-EDGE-HI
 ## rsync2:	pjt's sync from laptop
 rsync2:
-	rsync -av *_*dss.png *_smooth.png *.txt summary.html edge_hi.csv $(LMA)
+	rsync -av *_*dss.png *_smooth.png *_water_*.png *.txt summary.html edge_hi.csv $(LMA)
