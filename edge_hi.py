@@ -52,13 +52,14 @@ from dysh.fits.sdfitsload import SDFITSLoad
 from dysh.fits.gbtfitsload import GBTFITSLoad
 from dysh.fits.gbtfitsload import GBTOnline
 from dysh.fits.gbtfitsload import GBTOffline
+from specutils import SpectralRegion
 
 from IPython import embed
 
 projects    = ['AGBT15B_287', 'AGBT25A_474', 'AGBT26A_644', 'AGBT04A_008', '-']  # mode is the index into this array
 refcodes    = ['edge2015',    'edge2025',    'edge2026',    'survey2004',  '-']  # for CSV output
 sdfits_data = "/data2/teuben/sdfits/"                             # default, override with $SDFITS_DATA
-version     = "23-nov-2026"                                       # version ID
+version     = "7-dec-2026"                                        # version ID
 
 # CLI defaults
 smooth    = 3
@@ -330,7 +331,7 @@ def test_spikes(data, nrms=5):
     print(idx)
 
 # deprecated
-def patch_spike(sp, clip=None):
+def patch_spike1(sp, clip=None):
     if clip is None:
         sp.data  = medfilt(sp.data, kernel_size=3)
     else:
@@ -657,23 +658,25 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
     if Qgps:
         print("GPS flagging not implemented yet")
 
-    vmin = vlsr-dv-dw*efactor
+    bmin = vlsr-dv-dw                 # baseline fitting range
+    bmax = vlsr+dv+dw
+    vmin = vlsr-dv-dw*efactor         # extra space for plotting before and after baseline
     vmax = vlsr+dv+dw*efactor
-    gmin = vlsr-dv
+    gmin = vlsr-dv                    # line emission, ignored for baseline fitting
     gmax = vlsr+dv
-    gmin6 = vlsr-600
+    gmin6 = vlsr-600                  # edge_pydb requirement
     gmax6 = vlsr+600
 
     sp = sp[0].average(sp[1:])    # average all scans
     if Qnan:
         patch_nan(sp)
 
-    sp.set_convention("optical")   # 2015 data was in radio convention, 2025 was ok
+    sp.set_convention("optical")   # 2015 data was in radio convention, 2025/26 was ok
 
     #  if you haven't ensured the restfreq is correct, do it here
     sp.rest_value = rf_hi * u.Hz
 
-    print(f"Looking at {vlsr} from {vmin} to {vmax}")
+    print(f"Looking at {vlsr} from {vmin} to {vmax}")    # extract full
     spn = sp[vmin*kms:vmax*kms]
 
     # pre-smooth spike removal
@@ -684,7 +687,7 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
         n0 = len(spb0.data)
         n1 = len(spb1.data)
         if spike == 1:
-            patch_spike(spn, 5*rms.value)
+            patch_spike1(spn, 5*rms.value)
         elif spike == 2:
             patch_spike2(spn, n0, n1, 5*rms.value)
         elif spike == 3:
@@ -698,17 +701,33 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
         if frame is not None:
             sps.set_frame(frame)  # see issue 1057   "smooth() returns a spectrum in itrs frame"
         if blorder >= 0:
-            sps.baseline(blorder,exclude=(gmin*kms,gmax*kms),remove=True)
+            if False:
+                if vmin < bmin:
+                    sr3 = SpectralRegion([(vmin*kms,bmin*kms),(gmin*kms,gmax*kms),(bmax*kms,vmax*kms)])
+                else:
+                    sr3 = SpectralRegion([(gmin*kms,gmax*kms)])
+                print("sr3",sr3)                
+                sps.baseline(blorder,exclude=sr3,remove=True)
+            else:
+                #sps.baseline(blorder,exclude=(gmin*kms,gmax*kms),remove=True)
+                sps.baseline(blorder,include=[(bmin*kms,gmin*kms),(gmax*kms,bmax*kms)],remove=True)
             print("Baseline model 1 excl:",sps.baseline_model)
     else:
         sps = spn
         if frame is not None:
             sps.set_frame(frame)   # make sure it's set, in case --align was used
         if blorder >= 0:
-            sps.baseline(blorder,include=[(vmin*kms,gmin*kms),(gmax*kms,vmax*kms)],remove=True)            
+            if False:
+                sr3 = SpectralRegion([(vmin*kms,bmin*kms),(gmin*kms,gmax*kms),(bmax*kms,vmax*kms)])
+                sps.baseline(blorder,exclude=sr3,remove=True)
+            else:
+                sps.baseline(blorder,include=[(bmin*kms,gmin*kms),(gmax*kms,bmax*kms)],remove=True)
             print("Baseline model 2 incl:",sps.baseline_model)
 
     #   @todo :  try another patch_spike3?
+    if False:
+        rms2 = min(spb0.stats(roll=2)["rms"], spb1.stats(roll=2)["rms"])
+        patch_spike3(spn,n0,n1,nsigma*rms2.value)
 
     #   flux : simple sum between gmin and gmax
     spg = sps[gmin*kms:gmax*kms]
@@ -724,8 +743,8 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
     flux6 = np.nansum(spg6.flux) * deltav
     print(f"FLUX6 = {flux6}")
 
-    spb0 = sps[vmin*kms:gmin*kms]
-    spb1 = sps[gmax*kms:vmax*kms]
+    spb0 = sps[bmin*kms:gmin*kms]
+    spb1 = sps[gmax*kms:bmax*kms]
 
     rms0_0 = (spb0.stats()['rms']).to(unit)
     rms1_0 = (spb1.stats()['rms']).to(unit)
@@ -783,9 +802,9 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
     except:
         cog = {}
         flux2 = 0.0
-        w95 = 0.0
+        w95 = 0.0 * kms
         Qa = 0.0
-        vel_cog = 0.0
+        vel_cog = 0.0 * kms
         print('COG:  failed')
     pars['Qa'] = Qa
     pars['w95'] = w95
@@ -803,7 +822,7 @@ def edge2(sdf, gal, sessions, scans, vlsr, dv, dw, efactor=2.0, mode=1):
     return sp, sps, pars
     # end_of_edge2
 
-def spectrum_plot(sp, gal, project, vlsr, dv, dw, pars, label="smooth", spbl = None, Qchan = False, table=None):
+def spectrum_plot(sp, gal, project, vlsr, dv, dw, efactor, pars, label="smooth", spbl = None, Qchan = False, table=None):
     """   a more dedicated EDGE plotter, hardcoded units in km/s and mK
           uses matplotlib
 
@@ -817,7 +836,7 @@ def spectrum_plot(sp, gal, project, vlsr, dv, dw, pars, label="smooth", spbl = N
 
     drawstyle = { 'drawstyle': 'steps-mid'}
 
-    vel = sp.axis_velocity().value
+    vel = sp.axis_velocity().value    # goes from vmin to vmax
     #vel = sp.with_velocity_convention('optical').axis_velocity().value
     print("Velocity axis:",vel[0],vel[-1])
     ch  = np.arange(len(vel))
@@ -847,10 +866,25 @@ def spectrum_plot(sp, gal, project, vlsr, dv, dw, pars, label="smooth", spbl = N
         print(f"No native baseline fit with {len(vel)} channels")
         bl = None
     if spbl is not None:
+        # @todo  only from from bmin to bmax... maybe dash from gmin to gmax
         print("BL fit:")
         #print(f"BL:",spbl[0],spbl[-1])
         #print(f"VEL:  {spbl._vel[0]} .. {spbl._vel[-1]}")
-        plt.plot(spbl._vel,spbl,color='red',label=f"baseline_{blorder}")
+        v0 = vlsr - dv - dw
+        v1 = vlsr - dv 
+        vm = (spbl._vel >= v0) & (spbl._vel <= v1)
+        plt.plot(spbl._vel[vm],spbl[vm],color='red',label=f"baseline_{blorder}")
+
+        v0 = vlsr + dv 
+        v1 = vlsr + dv + dw
+        vm = (spbl._vel >= v0) & (spbl._vel <= v1)
+        plt.plot(spbl._vel[vm],spbl[vm],color='red')
+
+        v0 = vlsr - dv 
+        v1 = vlsr + dv 
+        vm = (spbl._vel >= v0) & (spbl._vel <= v1)
+        plt.plot(spbl._vel[vm],spbl[vm],color='red',linestyle='--')
+        
     print("PARS:",pars)
     rms = pars["rms"].to(unit).value
     flux = pars["flux"]
@@ -1101,9 +1135,9 @@ if __name__ == "__main__":
         # test:  somehow we can't write sps1 in ecsv format
         sps.write(f'{gal}.ecsv',format="ecsv",overwrite=True)
         # zoomed version
-        bl = spectrum_plot(sps, gal, project, vlsr, dv, dw, pars, "smooth", spbl = None, table=table)
+        bl = spectrum_plot(sps, gal, project, vlsr, dv, dw, efactor, pars, "smooth", spbl = None, table=table)
         # full spectrum
-        spectrum_plot(sp,  gal, project, vlsr, dv, dw, pars, "wide", spbl = bl, Qchan=Qchan)
+        spectrum_plot(sp,  gal, project, vlsr, dv, dw, efactor, pars, "wide", spbl = bl, Qchan=Qchan)
         if not Qbatch:
             plt.show()
         print("SPS QAC checksum:",sps.stats(qac=True))
@@ -1122,9 +1156,11 @@ if __name__ == "__main__":
         SigUnc = dflux.value
         SigVmin = vlsr - dv
         SigVmax = vlsr + dv
+        w95 = pars['w95'].value
+        Qb =  pars['Qb']
         BadFlag = False
-        print("Name,Refcode,Vsys,Deltav,Robust_rms,RefInt,RefUnc,SigInt,SigUnc,SigVmin,SigVmax,BadFlag")
-        msg = f"{Name},{Refcode},{Vsys},{Deltav:.2f},{Robust_rms:.2f},{RefInt:.2f},{RefUnc:.2f},{SigInt:.2f},{SigUnc:.2f},{SigVmin},{SigVmax},{BadFlag}"
+        print("Name,Refcode,Vsys,Deltav,Robust_rms,RefInt,RefUnc,SigInt,SigUnc,SigVmin,SigVmax,w95,Qb,BadFlag")
+        msg = f"{Name},{Refcode},{Vsys},{Deltav:.2f},{Robust_rms:.2f},{RefInt:.2f},{RefUnc:.2f},{SigInt:.2f},{SigUnc:.2f},{SigVmin},{SigVmax},{w95:.1f},{Qb:.2f},{BadFlag}"
         cmd = " ".join(sys.argv[1:])
         print(f"{msg} {cmd} EDGE_PYDB")
         with open("edge_hi.log","a") as f:
